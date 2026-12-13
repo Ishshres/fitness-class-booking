@@ -1,29 +1,22 @@
-import { useClasses } from './hooks/useClasses'
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import ClassDetailPage from './pages/ClassDetailPage'
+import ClassListPage from './pages/ClassListPage'
+import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
-  const { classes, isLoading, error, reload } = useClasses()
-
-  if (isLoading) return <p>Loading classes...</p>
-
-  if (error) {
-    return (
-      <div role="alert">
-        <p>{error}</p>
-        <button onClick={reload}>Try again</button>
-      </div>
-    )
-  }
-
-  if (classes.length === 0) return <p>No classes found.</p>
-
   return (
-    <ul>
-      {classes.map((item) => (
-        <li key={item.id}>
-          {item.title} with {item.instructor}
-        </li>
-      ))}
-    </ul>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="classes" element={<ClassListPage />} />
+        <Route path="classes/:id" element={<ClassDetailPage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
