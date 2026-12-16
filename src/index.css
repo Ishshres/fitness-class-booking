@@ -24,6 +24,10 @@ body {
   background: var(--color-bg);
 }
 
+a {
+  color: var(--color-primary);
+}
+
 :focus-visible {
   outline: 3px solid #f59e0b;
   outline-offset: 2px;
