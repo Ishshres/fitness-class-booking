@@ -19,7 +19,15 @@ Requires Node.js 20 or later.
     npm test           # run the unit tests (Vitest)
     npm run build      # type-check and build for production
 
-[Add the local URL and anything else a marker needs, such as demo login details.]
+The app runs at http://localhost:5173/fitness-class-booking/ (the base path matches the repository name, and routes use a hash, for example `/#/classes`).
+
+**Demo login** (simulated, for testing only):
+
+| Email | Password |
+|---|---|
+| instructor@fitbook.test | demo1234 |
+
+These are not real credentials. Authentication is simulated in the browser, so no real account or server is involved.
 
 ## Features implemented
 
@@ -66,8 +74,10 @@ Changes made through create, update and delete are kept in memory only and reset
 ## AI tools declaration
 
 - **Tool used:** Claude (Anthropic)
-- **Purpose:** explaining concepts, drafting the service layer, the `useClass` and `useClasses` hooks and the reusable components, helping with Git and setup errors, and reviewing my page code. [Update this list as you go.]
-- **Written by me:** [list, for example ClassListPage, HomePage, ClassDetailPage]
-- **Approximate share of code influenced by AI:** [your honest estimate]
+- **Purpose:** explaining concepts (React Router, hooks, TypeScript props); drafting the service layer, the `useClasses` and `useClass` hooks, the reusable components (`LoadingSpinner`, `ErrorMessage`, `ClassCard`), the router setup, the base stylesheet and the simulated login service; helping with Git and setup errors; and reviewing my page code. 
+- **Written by me:** `ClassListPage` and `HomePage` (Claude pointed out structure and syntax errors, which I fixed); `ClassDetailPage` (I built it from a skeleton Claude outlined and completed it myself).
+- **Approximate share of code influenced by AI:** 
+
+
 
 I have read, tested and can explain all submitted code.
