@@ -42,16 +42,16 @@ export default function ClassDetailPage() {
 
         <dt>When</dt>
         <dd>{formatClassDate(fitnessClass.date)}</dd>
-        
+
         <dt>Duration</dt>
         <dd>{fitnessClass.durationMinutes} minutes</dd>
-        
+
         <dt>Location</dt>
         <dd>{fitnessClass.location}</dd>
-        
+
         <dt>Availability</dt>
         <dd>
-          
+
           {placesLeft > 0
             ? `${placesLeft} of ${fitnessClass.capacity} places left`
             : 'Full'}
