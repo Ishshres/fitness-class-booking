@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { login } from '../services/authService'
 import { useAuthStore } from '../store/authStore'
 import { validateLogin } from '../utils/validation'
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const from =
+    (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? '/classes'
   const signIn = useAuthStore((state) => state.signIn)
 
   const [email, setEmail] = useState('')
@@ -28,7 +31,7 @@ export default function LoginPage() {
     try {
       const result = await login(email, password)
       signIn(result.token, result.user)
-      navigate('/classes')
+      navigate(from, { replace: true })
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Login failed.')
     } finally {
