@@ -1,6 +1,17 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuthStore } from '../store/authStore'
 
 export default function Layout() {
+  const navigate = useNavigate()
+  const token = useAuthStore((state) => state.token)
+  const user = useAuthStore((state) => state.user)
+  const signOut = useAuthStore((state) => state.signOut)
+
+  function handleLogout() {
+    signOut()
+    navigate('/login')
+  }
+
   return (
     <div className="app">
       <header className="site-header">
@@ -8,8 +19,20 @@ export default function Layout() {
         <nav aria-label="Main navigation">
           <ul className="nav-list">
             <li><NavLink to="/" end>Home</NavLink></li>
-            <li><NavLink to="/classes">Classes</NavLink></li>
-            <li><NavLink to="/login">Login</NavLink></li>
+            <li><NavLink to="/classes" end>Classes</NavLink></li>
+            {token ? (
+              <>
+                <li><NavLink to="/classes/new">Add class</NavLink></li>
+                <li className="nav-user">{user?.name}</li>
+                <li>
+                  <button type="button" className="nav-button" onClick={handleLogout}>
+                    Logout
+                  </button>
+                </li>
+              </>
+            ) : (
+              <li><NavLink to="/login">Login</NavLink></li>
+            )}
           </ul>
         </nav>
       </header>

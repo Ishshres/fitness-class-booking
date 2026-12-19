@@ -60,12 +60,12 @@ a {
 .nav-list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .nav-list a {
   color: #fff;
   text-decoration: none;
@@ -210,6 +210,25 @@ dd {
   cursor: not-allowed;
 }
 
+.nav-button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-button:hover {
+  border-bottom-color: #fff;
+}
+
+.nav-user {
+  color: #fff;
+  opacity: 0.85;
+  padding: 0.25rem 0;
+}
 /* Wider screens */
 @media (min-width: 640px) {
   .card-grid {
