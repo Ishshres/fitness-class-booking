@@ -16,3 +16,6 @@ export interface FitnessClass {
 }
 
 export type FitnessClassInput = Omit<FitnessClass, 'id'>
+
+export const CLASS_CATEGORIES: readonly ClassCategory[] = ['Yoga', 'HIIT', 'Pilates', 'Spin', 'Strength']
+export const CLASS_LEVELS: readonly ClassLevel[] = ['Beginner', 'Intermediate', 'Advanced']
