@@ -212,6 +212,48 @@ dd {
   cursor: not-allowed;
 }
 
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-danger {
+  background: #b91c1c;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: var(--color-text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d1d5db;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.confirm p {
+  margin: 0;
+  flex-basis: 100%;
+}
+
 .nav-button {
   background: none;
   border: 0;
