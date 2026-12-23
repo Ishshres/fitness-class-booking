@@ -3,9 +3,9 @@ interface FormFieldProps {
   label: string
   value: string
   onChange: (value: string) => void
-  onBlur: () => void
+  onBlur?: () => void
   error?: string
-  type?: 'text' | 'number' | 'datetime-local'
+  type?: 'text' | 'number' | 'datetime-local' | 'search'
   options?: readonly string[]
   multiline?: boolean
 }

@@ -273,6 +273,17 @@ a.btn {
   opacity: 0.85;
   padding: 0.25rem 0;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+}
+
+.filters .field {
+  flex: 1 1 12rem;
+}
 /* Wider screens */
 @media (min-width: 640px) {
   .card-grid {
