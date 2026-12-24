@@ -12,8 +12,15 @@ export default function Layout() {
     navigate('/login')
   }
 
+  function skipToContent() {
+    document.getElementById('main-content')?.focus()
+  }
+
   return (
     <div className="app">
+      <button type="button" className="skip-link" onClick={skipToContent}>
+        Skip to main content
+      </button>
       <header className="site-header">
         <p className="brand">FitBook</p>
         <nav aria-label="Main navigation">
@@ -37,7 +44,7 @@ export default function Layout() {
         </nav>
       </header>
 
-      <main className="main">
+      <main id="main-content" tabIndex={-1} className="main">
         <Outlet />
       </main>
 
