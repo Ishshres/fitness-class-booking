@@ -2,7 +2,7 @@
 
 A responsive single page application for browsing and managing fitness classes, built with React, TypeScript and Vite for 5COSC026W Advanced Client-Side Development (2026/27).
 
-**Live site:** [add GitHub Pages URL]
+**Live site:** https://ishshres.github.io/fitness-class-booking/
 **Repository:** https://github.com/Ishshres/fitness-class-booking
 
 ## Setup and installation
@@ -19,6 +19,7 @@ Requires Node.js 20 or later.
     npm test           # run the unit tests (Vitest)
     npm run build      # type-check and build for production
     npm run lint       # run ESLint
+    npm run preview    # serve the production build locally
 
 The app runs at http://localhost:5173/fitness-class-booking/ (the base path matches the repository name, and routes use a hash, for example `/#/classes`).
 
@@ -33,13 +34,16 @@ These are not real credentials. Authentication is simulated in the browser, so n
 ## Features implemented
 
 - Home page with a preview of upcoming classes
-- Class list page and class detail page (dynamic route `/classes/:id`)
+- Class list page with search by title or instructor and filters for category and level
+- Class detail page (dynamic route `/classes/:id`)
+- Create, edit and delete classes: a validated form (pre-filled when editing) and an inline confirmation step before deleting
 - Service layer that loads data with `fetch()` and simulates network delay, with loading, error (with retry) and empty states
-- Shared layout with header navigation and footer, and a not-found page
-- Simulated login with a validated form, a token stored in the Zustand store, protected routes and logout
-- Redirect back to the page the user originally requested after logging in
-- Reusable components: `LoadingSpinner`, `ErrorMessage` and `ClassCard` [add more as you build them]
-- [Add each feature as you finish it: create, edit and delete classes, class form validation, search and filter, tests, deployment]
+- Shared layout with header navigation, footer and a not-found page
+- Simulated login with a validated form, a token stored in the Zustand store, protected routes and logout, with a redirect back to the page originally requested
+- Responsive, mobile-first layout tested at 375px and 1280px, with a skip link, labelled form fields, ARIA attributes and visible keyboard focus
+- Reusable components: `LoadingSpinner`, `ErrorMessage`, `ClassCard`, `FormField` and `ClassForm`
+- 22 unit and component tests with Vitest and React Testing Library
+- Deployment to GitHub Pages with a GitHub Actions workflow
 
 ## Project structure
 
@@ -49,8 +53,9 @@ These are not real credentials. Authentication is simulated in the browser, so n
       services/     data and authentication requests
       hooks/        custom hooks (useClasses, useClass)
       store/        Zustand auth store
+      tests/        unit and component tests
       types/        TypeScript interfaces
-      utils/        pure helper functions (validation, date formatting)
+      utils/        pure helper functions (validation, filtering, date formatting)
     public/
       data/         classes.json (the data the app fetches)
 
@@ -78,7 +83,7 @@ Changes made through create, update and delete are kept in memory only and reset
 
 - **Zustand (global state):** the authentication session (`token` and `user`) and the `signIn` and `signOut` actions, because the navigation, the login page and protected routes all need them.
 - **Server state:** the class data is fetched through a service layer and custom hooks with loading and error state, not copied into the global store.
-- **Local state (`useState`):** form field values, touched fields, submit errors and the submitting flag, because they only matter to the form that owns them.
+- **Local state (`useState`):** form field values, touched fields, submit errors, the submitting flag, the search and filter values and the delete confirmation, because they only matter to the component that owns them.
 
 ## Security notes
 
@@ -91,15 +96,31 @@ Authentication in this project is **simulated** and runs entirely in the browser
 
 ## Screenshots
 
-[Add a few key screenshots, for example the home page, class list, detail page, login form and protected redirect. The full set is in the evidence PDF.]
+[Add a few key screenshots here, for example the home page, class list, detail page, login form and the live site. The full set is in the evidence PDF.]
 
 ## Testing
 
-[Describe the tests, what they cover and how to run them with `npm test`.]
+Tests use Vitest with React Testing Library and jsdom. Run them with:
+
+    npm test
+
+There are 22 tests in 5 files (in `src/tests/`):
+
+- `validation.test.ts`: the login and class form validation rules
+- `filterClasses.test.ts`: search, category and level filtering
+- `ClassCard.test.tsx` and `ErrorMessage.test.tsx`: component output, links and the retry button
+- `classService.test.ts`: loading, creating and deleting classes, and the error message when the data file cannot be loaded (with `fetch` replaced by a mock)
+
+The GitHub Actions workflow also runs the tests before every deployment, so a failing test stops a release.
 
 ## Deployment
 
-[Describe the GitHub Pages setup, the Vite `base` path and why HashRouter is used.]
+The app is deployed to GitHub Pages by a GitHub Actions workflow (`.github/workflows/deploy.yml`). On every push to `main` it installs dependencies, runs the tests, builds the app with Vite and publishes the `dist` folder.
+
+- `vite.config.ts` sets `base: '/fitness-class-booking/'` so assets load from the repository path.
+- The app uses `HashRouter`, so routes look like `/#/classes`. GitHub Pages only serves static files, and a normal path such as `/classes` would return a 404 on refresh. Hash routes never reach the server, so every route works on refresh.
+
+Live site: https://ishshres.github.io/fitness-class-booking/
 
 ## Reflection
 
@@ -108,8 +129,8 @@ Authentication in this project is **simulated** and runs entirely in the browser
 ## AI tools declaration
 
 - **Tool used:** Claude (Anthropic)
-- **Purpose:** explaining concepts (React Router, hooks, TypeScript props, Zustand); drafting the service layer, the `useClasses` and `useClass` hooks, the reusable components (`LoadingSpinner`, `ErrorMessage`, `ClassCard`), the router setup, the base stylesheet, the simulated login service, the Zustand auth store, `ProtectedRoute`, the signed-in navigation and logout handler, and the `handleSubmit` function and email field pattern in the login page; helping with Git and setup errors; and reviewing my code. [Update this list as you go.]
-- **Written by me:** `ClassListPage`, `HomePage` and `ClassDetailPage` (Claude reviewed them and pointed out structure and syntax errors, which I fixed); the password rules in `validateLogin`; `signOut` in the auth store; the password field and submit button in the login page. [Add each part you write.]
+- **Purpose:** Claude supplied working code for the service layer, the `useClasses` and `useClass` hooks, the reusable components (`LoadingSpinner`, `ErrorMessage`, `ClassCard`, `FormField`, `ClassForm`), the router setup and layout, the base stylesheet, the simulated login service, the Zustand auth store, `ProtectedRoute`, the signed-in navigation and logout handler, the create page, the search and filter page, the skip link, the test fixtures and all the test files, and the GitHub Actions workflow. It also supplied the `handleSubmit` function and email field pattern in the login page and the `booked` validation rule. I used it to explain concepts and to help fix Git and setup errors, and to review my code.
+- **Written by me:** `ClassListPage`, `HomePage` and `ClassDetailPage` (Claude reviewed them and pointed out structure and syntax errors, which I fixed); the other validation rules in `validateClass` and the password rules in `validateLogin`; `signOut` in the auth store; the password field and submit button in the login page; `handleUpdate` in the edit page and `handleDelete` in the detail page; and `filterClasses`. I also chose the colours and tested and debugged each feature.
 - **Approximate share of code influenced by AI:** [your honest estimate, to complete at the end]
 
 I have read, tested and can explain all submitted code.
