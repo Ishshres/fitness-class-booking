@@ -322,6 +322,16 @@ dd {
   margin: 0;
 }
 /* Wider screens */
+@media (min-width: 480px) {
+  dl {
+    grid-template-columns: max-content 1fr;
+  }
+
+  dt {
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 640px) {
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -332,14 +342,4 @@ dd {
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  @media (min-width: 480px) {
-  dl {
-    grid-template-columns: max-content 1fr;
-  }
-
-  dt {
-    margin-top: 0;
-  }
-}
 }
