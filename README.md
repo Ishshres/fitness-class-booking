@@ -96,7 +96,10 @@ Authentication in this project is **simulated** and runs entirely in the browser
 
 ## Screenshots
 
-[Add a few key screenshots here, for example the home page, class list, detail page, login form and the live site. The full set is in the evidence PDF.]
+![Home page](docs/screenshots/04-home-page.png)
+![Class list](docs/screenshots/04-class-list.png)
+![Class detail](docs/screenshots/04-class-detail.png)
+![Login](docs/screenshots/07-login-success.png)
 
 ## Testing
 
@@ -131,6 +134,5 @@ Live site: https://ishshres.github.io/fitness-class-booking/
 - **Tool used:** Claude (Anthropic)
 - **Purpose:** Claude helped me for the service layer, the `useClasses` and `useClass` hooks, the reusable components (`LoadingSpinner`, `ErrorMessage`, `ClassCard`, `FormField`, `ClassForm`), the router setup and layout, the base stylesheet, the simulated login service, the Zustand auth store, `ProtectedRoute`, the signed-in navigation and logout handler, the create page, the search and filter page, the skip link, the test fixtures and all the test files, and the GitHub Actions workflow. It also supplied the `handleSubmit` function and email field pattern in the login page and the `booked` validation rule. I used it to explain concepts and to help fix Git and setup errors, and to review my code.
 - **Written by me:** `ClassListPage`, `HomePage` and `ClassDetailPage` (Claude reviewed them and pointed out structure and syntax errors, which I fixed); the other validation rules in `validateClass` and the password rules in `validateLogin`; `signOut` in the auth store; the password field and submit button in the login page; `handleUpdate` in the edit page and `handleDelete` in the detail page; and `filterClasses`. I also chose the colours and tested and debugged each feature.
-- **Approximate share of code influenced by AI:** [your honest estimate, to complete at the end]
-
+- **Approximate share of code influenced by AI:** I estimate that AI influenced about 70% of the code.
 I have read, tested and can explain all submitted code.
