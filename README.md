@@ -126,8 +126,12 @@ The app is deployed to GitHub Pages by a GitHub Actions workflow (`.github/workf
 Live site: https://ishshres.github.io/fitness-class-booking/
 
 ## Reflection
-
-[250 to 400 words, written at the end in your own words.]
+I built FitBook, a single page application for browsing and managing fitness classes, using React, TypeScript and Vite. I chose the Fitness Class Booking domain because it has clear data (classes with dates, capacity and levels) that suits search, filters, forms and a simple login. The app is deployed on GitHub Pages and supports listing, details, create, edit, delete, search, filters and protected routes.
+Several problems taught me more than the features did. I accidentally created a Git repository in my user folder, so git status listed my personal files, and I had to delete it and start the repository inside the project. My first deployment workflow file was in the folder above the project, so GitHub never ran it until I moved it into .github/workflows. A media query for 480px was nested inside the 1024px one, so the details list only changed layout on large screens until I moved it out. While testing the filters, a class seemed to be missing from the list, and I realised I had deleted it earlier and that my service keeps data in memory until the page is refreshed. 
+I learned to separate components, hooks and services, to decide whether state belongs locally or globally, and that Number('') is 0, so the class form holds values as strings and turns empty ones into NaN before validating. 
+With more time I would add a real backend with proper authentication, store classes permanently, let users book places, and add tests for the pages and hooks.
+I used Claude (Anthropic) throughout. It supplied working code for the service layer, hooks, reusable components, routing, authentication, forms, tests and the deployment workflow, and it drafted the first versions of the explanations in the evidence document. I read, tested and adapted that code. I wrote the original list and home pages, several validation rules, signOut, handleUpdate and handleDelete, and I tested and debugged every feature. I estimate that AI influenced about 70% of the code.
+I stored the token in sessionStorage so a refresh keeps the user signed in, while closing the tab ends the session. The risk is that any script running on the page can read it, so a cross-site scripting bug could steal it. A real system would use an httpOnly cookie set by a server, and this login is only a simulation.
 
 ## AI tools declaration
 
